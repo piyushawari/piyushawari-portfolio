@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piyush Awari | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style id="app-style">
+    :root {
+      --neon-blue: #00eeff;
+      --dark-bg: #0a0a0a;
+      --darker-bg: #050505;
+      --card-bg: #111111;
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(45deg, #050505, #0a0a0a, #111122);
+      background-size: 600% 600%;
+      animation: gradientBG 15s ease infinite;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(25,25,35,0.9) 100%);
+    }
+    
+    .neon-text {
+      color: var(--neon-blue);
+      text-shadow: 0 0 5px rgba(0,238,255,0.3), 0 0 10px rgba(0,238,255,0.2);
+    }
+    
+    .neon-border {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 5px rgba(0,238,255,0.3);
+    }
+    
+    .neon-bg {
+      background-color: var(--neon-blue);
+      box-shadow: 0 0 10px rgba(0,238,255,0.5);
+    }
+    
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 0 10px rgba(0,238,255,0.2);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--neon-blue);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .skill-icon {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    
+    .skill-item:hover .skill-icon {
+      transform: translateY(-5px);
+      color: var(--neon-blue);
+    }
+    
+    .btn-primary {
+      background-color: transparent;
+      color: var(--neon-blue);
+      border: 1px solid var(--neon-blue);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--neon-blue);
+      color: var(--darker-bg);
+      box-shadow: 0 0 10px rgba(0,238,255,0.5);
+    }
+    
+    .form-input {
+      background-color: rgba(30, 30, 40, 0.7);
+      border: 1px solid #333;
+      color: var(--text-primary);
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-input:focus {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 0 3px rgba(0,238,255,0.1);
+      outline: none;
+    }
+    
+    .tech-badge {
+      background-color: rgba(0,238,255,0.15);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0,238,255,0.3);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .tech-badge:hover {
+      background-color: rgba(0,238,255,0.3);
+      transform: translateY(-2px);
+    }
+    
+    .profile-image {
+      border: 3px solid var(--neon-blue);
+      box-shadow: 0 0 15px rgba(0,238,255,0.4);
+    }
+    
+    .section-heading {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+    
+    .section-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 60px;
+      height: 3px;
+      background-color: var(--neon-blue);
+      box-shadow: 0 0 5px rgba(0,238,255,0.5);
+    }
+    
+    .scroll-down {
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+    
+    .certification-card {
+      background-color: rgba(30, 30, 40, 0.7);
+      border-left: 3px solid var(--neon-blue);
+      transition: all 0.3s ease;
+    }
+    
+    .certification-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 0 10px rgba(0,238,255,0.2);
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--darker-bg);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-blue);
+    }
+    
+    .loader {
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      border-top: 4px solid var(--neon-blue);
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 1s ease;
+    }
+    
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 1s ease;
+    }
+    
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+    
+    .reveal-visible {
+      opacity: 1;
+      transform: translate(0);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 bg-opacity-90 bg-gray-900 backdrop-blur-md border-b border-gray-800">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#hero" class="text-2xl font-bold neon-text">P<span class="text-white">iyush</span></a>
+      
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      
+      <button id="menu-toggle" class="md:hidden text-white">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-900 bg-opacity-95 border-b border-gray-800 py-4">
+      <div class="container mx-auto px-4 flex flex-col space-y-4">
+        <a href="#about" class="block py-2 nav-link">About</a>
+        <a href="#skills" class="block py-2 nav-link">Skills</a>
+        <a href="#projects" class="block py-2 nav-link">Projects</a>
+        <a href="#education" class="block py-2 nav-link">Education</a>
+        <a href="#certifications" class="block py-2 nav-link">Certifications</a>
+        <a href="#contact" class="block py-2 nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center justify-center relative gradient-bg overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,238,255,0.1)_0,transparent_70%)]"></div>
+    <div class="container mx-auto px-4 z-10 text-center">
+      <h1 class="text-5xl md:text-7xl font-bold mb-4" data-aos="fade-up">
+        <span class="neon-text">Piyush</span> Awari
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-300 mb-8" data-aos="fade-up" data-aos-delay="100">
+        Computer Science Engineering Student & Web Developer
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up" data-aos-delay="200">
+        <a href="#contact" class="btn-primary px-6 py-3 rounded-full text-sm font-semibold uppercase tracking-wider">
+          Get In Touch
+        </a>
+        <a href="#projects" class="bg-transparent border border-gray-500 text-white px-6 py-3 rounded-full text-sm font-semibold uppercase tracking-wider hover:border-white transition">
+          View Projects
+        </a>
+      </div>
+      <a href="#about" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-down text-white/50 hover:text-white">
+        <i class="fas fa-chevron-down text-2xl"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 bg-gray-900">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+        <div class="md:w-1/3 flex justify-center" data-aos="fade-right">
+          <div class="w-64 h-64 rounded-full overflow-hidden profile-image">
+            <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Piyush Awari" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="md:w-2/3" data-aos="fade-left">
+          <h2 class="section-heading text-3xl font-bold mb-8">About Me</h2>
+          <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+            I'm a passionate Computer Science Engineering student at MIT Academy of Engineering, Pune, with hands-on experience in web development and a keen interest in AI and emerging technologies.
+          </p>
+          <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+            My journey in tech is driven by a focus on innovation and continuous learning. I thrive on upskilling myself and applying practical solutions to real-world problems, bringing a blend of theoretical knowledge and practical implementation to every project.
+          </p>
+          <div class="flex flex-wrap gap-4 mt-8">
+            <a href="javascript:void(0)" class="btn-primary px-5 py-2 rounded-full text-sm font-medium flex items-center gap-2">
+              <i class="fas fa-download"></i> Resume
+            </a>
+            <a href="https://github.com/piyushawari" target="_blank" class="bg-gray-800 hover:bg-gray-700 text-white px-5 py-2 rounded-full text-sm font-medium flex items-center gap-2 transition">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/piyush-awari-51a994320" target="_blank" class="bg-gray-800 hover:bg-gray-700 text-white px-5 py-2 rounded-full text-sm font-medium flex items-center gap-2 transition">
+              <i class="fab fa-linkedin-in"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 bg-gray-950">
+    <div class="container mx-auto px-4">
+      <h2 class="section-heading text-3xl font-bold text-center mb-16" data-aos="fade-up">My Skills</h2>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
+        <!-- Programming Languages -->
+        <div class="skill-item text-center" data-aos="fade-up" data-aos-delay="100">
+          <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center">
+            <i class="fab fa-python text-5xl skill-icon mb-4"></i>
+            <h3 class="text-lg font-semibold">Python</h3>
+          </div>
+        </div>
+        
+        <div class="skill-item text-center" data-aos="fade-up" data-aos-delay="150">
+          <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center">
+            <i class="fas fa-code text-5xl skill-icon mb-4"></i>
+            <h3 class="text-lg font-semibold">C</h3>
+          </div>
+        </div>
+        
+        <div class="skill-item text-center" data-aos="fade-up" data-aos-delay="200">
+          <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center">
+            <i class="fas fa-code text-5xl skill-icon mb-4"></i>
+            <h3 class="text-lg font-semibold">C++</h3>
+          </div>
+        </div>
+        
+        <div class="skill-item text-center" data-aos="fade-up" data-aos-delay="250">
+          <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center">
+            <i class="fab fa-java text-5xl skill-icon mb-4"></i>
+            <h3 class="text-lg font-semibold">Java</h3>
+          </div>
+        </div>
+        
+        <div class="skill-item text-center" data-aos="fade-up" data-aos-delay="300">
+          <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center">
+            <i class="fab fa-js-square text-5xl skill-icon mb-4"></i>
+            <h3 class="text-lg font-semibold">JavaScript</h3>
+          </div>
+        </div>
+        
+        <!-- Web Development -->
+        <div class="skill-item text-center" data-aos="fade-up" data-aos-delay="350">
+          <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center">
+            <i class="fab fa-html5 text-5xl skill-icon mb-4"></i>
+            <h3 class="text-lg font-semibold">HTML</h3>
+          </div>
+        </div>
+        
+        <div class="skill-item text-center" data-aos="fade-up" data-aos-delay="400">
+          <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center">
+            <i class="fab fa-css3-alt text-5xl skill-icon mb-4"></i>
+            <h3 class="text-lg font-semibold">CSS</h3>
+          </div>
+        </div>
+        
+        <!-- Tools -->
+        <div class="skill-item text-center" data-aos="fade-up" data-aos-delay="450">
+          <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center">
+            <i class="fab fa-git-alt text-5xl skill-icon mb-4"></i>
+            <h3 class="text-lg font-semibold">Git/GitHub</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-24 bg-gray-900">
+    <div class="container mx-auto px-4">
+      <h2 class="section-heading text-3xl font-bold mb-16 text-center" data-aos="fade-up">My Projects</h2>
+      
+      <div class="card max-w-4xl mx-auto overflow-hidden shadow-xl" data-aos="fade-up">
+        <div class="bg-gray-800 p-8">
+          <h3 class="text-2xl font-bold mb-4 neon-text">Pre-booking Library Seat System</h3>
+          
+          <p class="text-gray-300 mb-6">
+            A digital platform that allows students to reserve library seats in advance. This system helps manage seat availability, prevents overcrowding, and ensures organized usage of study spaces by offering time-slot-based bookings and real-time seat tracking.
+          </p>
+          
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="tech-badge">HTML</span>
+            <span class="tech-badge">CSS</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Django</span>
+            <span class="tech-badge">MySQL</span>
+          </div>
+          
+          <div class="mt-6">
+            <a href="javascript:void(0)" class="btn-primary px-5 py-2 rounded-full text-sm font-medium flex items-center gap-2 w-fit">
+              <i class="fab fa-github"></i> View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="py-24 bg-gray-950">
+    <div class="container mx-auto px-4">
+      <h2 class="section-heading text-3xl font-bold mb-16 text-center" data-aos="fade-up">Education</h2>
+      
+      <div class="max-w-4xl mx-auto" data-aos="fade-up">
+        <div class="bg-gray-800 p-8 rounded-lg shadow-lg border-l-4 border-cyan-400">
+          <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-4">
+            <h3 class="text-xl font-bold">MIT Academy of Engineering</h3>
+            <span class="text-cyan-400 text-sm font-medium bg-cyan-950 bg-opacity-30 px-3 py-1 rounded-full">2024-2028</span>
+          </div>
+          <p class="text-lg text-gray-300 mb-2">Bachelor of Technology in Computer Engineering</p>
+          <p class="text-gray-400">Pune, Maharashtra</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="py-24 bg-gray-900">
+    <div class="container mx-auto px-4">
+      <h2 class="section-heading text-3xl font-bold mb-16 text-center" data-aos="fade-up">Certifications</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Microsoft Azure Certification -->
+        <div class="certification-card p-6 rounded-lg" data-aos="fade-up" data-aos-delay="100">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="bg-blue-900 rounded-full p-3 flex-shrink-0">
+              <i class="fab fa-microsoft text-white text-xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Microsoft Certified: Azure Fundamentals</h3>
+          </div>
+          <p class="text-gray-400 mb-4">Microsoft</p>
+          <a href="https://learn.microsoft.com/api/achievements/share/en-us/PiyushAwari-7425/9YKB5CCU?sharingId=7AD1891B29B8E2B2" target="_blank" class="text-cyan-400 hover:text-cyan-300 flex items-center gap-2 transition">
+            <span>View Certificate</span>
+            <i class="fas fa-external-link-alt text-sm"></i>
+          </a>
+        </div>
+        
+        <!-- NVIDIA AI & GenAI Certification -->
+        <div class="certification-card p-6 rounded-lg" data-aos="fade-up" data-aos-delay="200">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="bg-green-900 rounded-full p-3 flex-shrink-0">
+              <i class="fas fa-microchip text-white text-xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold">AI & GenAI</h3>
+          </div>
+          <p class="text-gray-400 mb-4">NVIDIA</p>
+          <a href="javascript:void(0)" class="text-cyan-400 hover:text-cyan-300 flex items-center gap-2 transition">
+            <span>View Certificate</span>
+            <i class="fas fa-external-link-alt text-sm"></i>
+          </a>
+        </div>
+        
+        <!-- Cisco Certification -->
+        <div class="certification-card p-6 rounded-lg" data-aos="fade-up" data-aos-delay="300">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="bg-blue-800 rounded-full p-3 flex-shrink-0">
+              <i class="fas fa-network-wired text-white text-xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Network Technician Career Path</h3>
+          </div>
+          <p class="text-gray-400 mb-4">Cisco</p>
+          <a href="https://www.credly.com/badges/764c3742-d440-4e34-a298-c7552f7437fb/public_url" target="_blank" class="text-cyan-400 hover:text-cyan-300 flex items-center gap-2 transition">
+            <span>View Certificate</span>
+            <i class="fas fa-external-link-alt text-sm"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 bg-gray-950">
+    <div class="container mx-auto px-4">
+      <h2 class="section-heading text-3xl font-bold mb-16 text-center" data-aos="fade-up">Get In Touch</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        <!-- Contact Info -->
+        <div data-aos="fade-right">
+          <div class="mb-12">
+            <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+            <ul class="space-y-6">
+              <li class="flex items-start gap-4">
+                <div class="bg-gray-800 p-3 rounded-full">
+                  <i class="fas fa-phone text-cyan-400"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm text-gray-400 mb-1">Phone</h4>
+                  <p>+91 9370486563</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="bg-gray-800 p-3 rounded-full">
+                  <i class="fas fa-envelope text-cyan-400"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm text-gray-400 mb-1">Email</h4>
+                  <p>piyushawari24@gmail.com</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="bg-gray-800 p-3 rounded-full">
+                  <i class="fab fa-linkedin-in text-cyan-400"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm text-gray-400 mb-1">LinkedIn</h4>
+                  <a href="https://www.linkedin.com/in/piyush-awari-51a994320" target="_blank" class="hover:text-cyan-400 transition">linkedin.com/in/piyush-awari-51a994320</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="bg-gray-800 p-3 rounded-full">
+                  <i class="fab fa-github text-cyan-400"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm text-gray-400 mb-1">GitHub</h4>
+                  <a href="https://github.com/piyushawari" target="_blank" class="hover:text-cyan-400 transition">github.com/piyushawari</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div data-aos="fade-left">
+          <div id="contact-form-container">
+            <form id="contact-form" class="space-y-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
+                <input type="text" id="name" name="name" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="Enter your name">
+                <p class="error-message text-red-400 text-sm mt-1 hidden"></p>
+              </div>
+              
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Your Email</label>
+                <input type="email" id="email" name="email" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="Enter your email">
+                <p class="error-message text-red-400 text-sm mt-1 hidden"></p>
+              </div>
+              
+              <div>
+                <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+                <input type="text" id="subject" name="subject" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="Enter subject">
+                <p class="error-message text-red-400 text-sm mt-1 hidden"></p>
+              </div>
+              
+              <div>
+                <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                <textarea id="message" name="message" rows="5" required class="form-input w-full px-4 py-3 rounded-lg resize-none" placeholder="Enter your message"></textarea>
+                <p class="error-message text-red-400 text-sm mt-1 hidden"></p>
+              </div>
+              
+              <div>
+                <button type="submit" class="btn-primary px-6 py-3 rounded-lg text-sm font-semibold w-full flex items-center justify-center">
+                  <span id="submit-text">Send Message</span>
+                  <span id="loading" class="loader ml-3 hidden"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+          
+          <div id="success-message" class="hidden text-center py-12">
+            <div class="mb-6">
+              <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-900 text-green-400 text-2xl">
+                <i class="fas fa-check"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Message Sent Successfully!</h3>
+            <p class="text-gray-400 mb-8">Thank you for reaching out. I'll get back to you as soon as possible.</p>
+            <button id="send-another" class="btn-primary px-6 py-3 rounded-lg text-sm font-semibold">
+              Send Another Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 border-t border-gray-800 py-8">
+    <div class="container mx-auto px-4 text-center">
+      <div class="mb-6">
+        <h3 class="text-2xl font-bold neon-text mb-2">P<span class="text-white">iyush</span></h3>
+        <p class="text-gray-400">Computer Science Engineering Student</p>
+      </div>
+      
+      <div class="flex justify-center gap-6 mb-8">
+        <a href="https://github.com/piyushawari" target="_blank" class="text-gray-400 hover:text-cyan-400 transition">
+          <i class="fab fa-github text-2xl"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/piyush-awari-51a994320" target="_blank" class="text-gray-400 hover:text-cyan-400 transition">
+          <i class="fab fa-linkedin-in text-2xl"></i>
+        </a>
+        <a href="mailto:piyushawari24@gmail.com" class="text-gray-400 hover:text-cyan-400 transition">
+          <i class="fas fa-envelope text-2xl"></i>
+        </a>
+      </div>
+      
+      <p class="text-gray-500 text-sm">© 2025 Piyush Awari. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script id="app-script">
+    $(document).ready(function() {
+      // Initialize AOS animation library
+      AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+      });
+      
+      // Mobile menu toggle
+      $('#menu-toggle').click(function() {
+        $('#mobile-menu').slideToggle();
+      });
+      
+      // Smooth scrolling for navigation links
+      $('a[href^="#"]').click(function(e) {
+        e.preventDefault();
+        
+        let target = $($(this).attr('href'));
+        
+        if (target.length) {
+          $('html, body').animate({
+            scrollTop: target.offset().top - 80
+          }, 800);
+          
+          // Close mobile menu if open
+          $('#mobile-menu').slideUp();
+        }
+      });
+      
+      // Form validation and submission
+      $('#contact-form').submit(function(e) {
+        e.preventDefault();
+
+        // Reset previous errors
+        $('.error-message').addClass('hidden');
+        let hasError = false;
+        
+        // Validate name
+        if ($('#name').val().trim() === '') {
+          $('#name').siblings('.error-message').text('Please enter your name').removeClass('hidden');
+          hasError = true;
+        }
+        
+        // Validate email
+        const email = $('#email').val().trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === '') {
+          $('#email').siblings('.error-message').text('Please enter your email').removeClass('hidden');
+          hasError = true;
+        } else if (!emailRegex.test(email)) {
+          $('#email').siblings('.error-message').text('Please enter a valid email').removeClass('hidden');
+          hasError = true;
+        }
+        
+        // Validate subject
+        if ($('#subject').val().trim() === '') {
+          $('#subject').siblings('.error-message').text('Please enter a subject').removeClass('hidden');
+          hasError = true;
+        }
+        
+        // Validate message
+        if ($('#message').val().trim() === '') {
+          $('#message').siblings('.error-message').text('Please enter your message').removeClass('hidden');
+          hasError = true;
+        }
+        
+        if (!hasError) {
+          // Show loading state
+          $('#submit-text').text('Sending...');
+          $('#loading').removeClass('hidden');
+
+          // Call the ContactFormNotify Loop instead of setTimeout
+          fetch('https://magicloops.dev/api/loop/6ddb5761-9da8-4e23-9417-5f36c5b5f91b/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: $('#name').val().trim(),
+              email: $('#email').val().trim(),
+              subject: $('#subject').val().trim(),
+              message: $('#message').val().trim()
+            })
+          })
+          .then(res => {
+            if (!res.ok) throw new Error('Network response was not ok');
+            return res.json();
+          })
+          .then(() => {
+            // Hide form and show success message
+            $('#contact-form-container').addClass('hidden');
+            $('#success-message').removeClass('hidden');
+          })
+          .catch(() => {
+            // Generic error handling
+            alert('Something went wrong. Please try again later.');
+          })
+          .finally(() => {
+            // Reset loading UI
+            $('#submit-text').text('Send Message');
+            $('#loading').addClass('hidden');
+            $('#contact-form')[0].reset();
+          });
+        }
+      });
+
+      // "Send Another" button functionality
+      $('#send-another').click(function() {
+        $('#success-message').addClass('hidden');
+        $('#contact-form-container').removeClass('hidden');
+      });
+      
+      // Scroll reveal animation
+      function reveal() {
+        var reveals = document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up');
+        
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var revealTop = reveals[i].getBoundingClientRect().top;
+          var revealPoint = 150;
+          
+          if (revealTop < windowHeight - revealPoint) {
+            reveals[i].classList.add('reveal-visible');
+          }
+        }
+      }
+      
+      window.addEventListener('scroll', reveal);
+      reveal(); // Call once to check for elements in view on page load
+      
+      // Active navigation link highlighting
+      function updateNavActive() {
+        const sections = $('section');
+        const navLinks = $('.nav-link');
+        
+        let currentSection = '';
+        
+        sections.each(function() {
+          const sectionTop = $(this).offset().top - 100;
+          const sectionHeight = $(this).outerHeight();
+          
+          if ($(window).scrollTop() >= sectionTop && $(window).scrollTop() < sectionTop + sectionHeight) {
+            currentSection = $(this).attr('id');
+          }
+        });
+        
+        navLinks.each(function() {
+          $(this).removeClass('neon-text');
+          
+          if ($(this).attr('href') === '#' + currentSection) {
+            $(this).addClass('neon-text');
+          }
+        });
+      }
+      
+      $(window).on('scroll', updateNavActive);
+      updateNavActive();
+    });
+  </script>
+</body>
+</html>
